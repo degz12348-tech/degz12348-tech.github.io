@@ -632,24 +632,28 @@ figure.shot figcaption{
 @media(prefers-reduced-motion:reduce){.shots{scroll-behavior:auto}figure.shot{transition:none}}
 
 /* ---------- AI video portfolio ---------- */
-.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.video-card{min-width:0;margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--bg-1)}
-.video-card.landscape{grid-column:span 2}
-.video-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
-.video-card.landscape video{aspect-ratio:16/9}
+.video-grid{display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--accent-deep) transparent;padding:3px 0 12px}
+.video-grid::-webkit-scrollbar{height:4px}
+.video-grid::-webkit-scrollbar-thumb{background:var(--accent-deep);border-radius:99px}
+.video-card{flex:0 0 min(365px,85%);min-width:0;margin:0;scroll-snap-align:start;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--bg-1)}
+.video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
 .video-card figcaption{padding:16px}
 .video-card .video-kind{display:block;color:var(--accent);font:11px var(--font-mono);margin-bottom:7px}
 .video-card h3{font-size:clamp(16px,2vw,21px);margin:0 0 7px}
 .video-card p{font-size:13px;line-height:1.6;color:var(--fg-dim);margin:0}
-.video-channel{margin:0 0 24px}
+.video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.video-toolbar .proj-live{margin-top:0}
+.video-toolbar .rail-controls{align-items:center;flex-shrink:0}
+.video-position{font:11px var(--font-mono);color:var(--fg-dim);white-space:nowrap}
+.video-toolbar .rail-btn:disabled{opacity:.35;cursor:default;transform:none}
 .video-card .proj-live{font-size:11.5px}
-.video-more{margin-top:24px;padding:18px 20px;border:1px solid var(--line-soft);border-radius:8px;background:var(--bg-1)}
-.video-more h3{font-size:16px;margin:0 0 8px}
-.video-more ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.video-more{margin-top:14px;padding:12px 16px;border:1px solid var(--line-soft);border-radius:8px;background:var(--bg-1)}
+.video-more summary{font-size:14px;cursor:pointer;color:var(--fg-strong)}
+.video-more ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .video-more a{font-size:13px;color:var(--fg);text-decoration:none}
 .video-more a:hover{color:var(--accent)}
-@media(max-width:760px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.video-grid{grid-template-columns:1fr}.video-card.landscape{grid-column:span 1}}
+@media(max-width:460px){.video-toolbar{flex-wrap:wrap}.video-card figcaption{padding:13px}}
+@media(prefers-reduced-motion:reduce){.video-grid{scroll-behavior:auto}}
 
 /* ---------- history ---------- */
 .hist{display:flex;flex-direction:column}
@@ -1077,8 +1081,15 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
   <p class="kicker"><b>AI Content &amp; Video</b></p>
   <h2 id="ai-video-heading">From an idea to a finished video.</h2>
   <p class="sub">A selection of AI-assisted videos I created across educational explainers, visual storytelling, editing experiments and real estate marketing. Play each video to explore the finished work.</p>
-  <p class="video-channel"><a class="proj-live" href="https://www.youtube.com/@diegoarbiz4464" target="_blank" rel="noopener">Explore my YouTube channel ↗</a></p>
-  <div class="video-grid">
+  <div class="video-toolbar">
+    <a class="proj-live" href="https://www.youtube.com/@diegoarbiz4464" target="_blank" rel="noopener">Explore my YouTube channel ↗</a>
+    <div class="rail-controls" aria-label="Video gallery controls">
+      <span class="video-position" aria-live="polite">1 of 8</span>
+      <button class="rail-btn" type="button" data-video-dir="-1" aria-controls="video-gallery" aria-label="Previous video" disabled>←</button>
+      <button class="rail-btn" type="button" data-video-dir="1" aria-controls="video-gallery" aria-label="Next video">→</button>
+    </div>
+  </div>
+  <div class="video-grid" id="video-gallery" tabindex="0" aria-label="AI video gallery, swipe or use arrow controls to explore">
     <figure class="video-card landscape">
       <video controls playsinline preload="none" poster="assets/videos/ai-video-editor.webp" aria-label="AI Video Editor Explainer">
         <source src="assets/videos/ai-video-editor.mp4" type="video/mp4">
@@ -1136,14 +1147,14 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
       <figcaption><span class="video-kind">Research and storytelling · 2:32</span><h3>Pax Silica</h3><p>An explainer examining the Pax Silica initiative.</p></figcaption>
     </figure>
   </div>
-  <div class="video-more">
-    <h3>More published explainers</h3>
+  <details class="video-more">
+    <summary>More published explainers on YouTube</summary>
     <ul>
       <li><a href="https://www.youtube.com/watch?v=yabVuxaJ6v4" target="_blank" rel="noopener">Bakit sa Clark? · Pax Silica, Part 2 (8:19) ↗</a></li>
       <li><a href="https://www.youtube.com/watch?v=ST7hX6MmGgk" target="_blank" rel="noopener">The 500-year history of gambling in the Philippines (2:51) ↗</a></li>
       <li><a href="https://www.youtube.com/shorts/dk2yc4TVqY0" target="_blank" rel="noopener">The MV Doña Paz tragedy (1987) ↗</a></li>
     </ul>
-  </div>
+  </details>
 </section>
 
 <!-- ==================== CLIENTS ==================== -->
@@ -1641,6 +1652,42 @@ function laptopIn(w, h){
       });
     });
   });
+})();
+
+/* ---------- video gallery controls ---------- */
+(function(){
+  var track = document.getElementById('video-gallery');
+  if (!track) return;
+  var cards = Array.from(track.querySelectorAll('.video-card'));
+  var previous = document.querySelector('[data-video-dir="-1"]');
+  var next = document.querySelector('[data-video-dir="1"]');
+  var position = document.querySelector('.video-position');
+  if (!cards.length || !previous || !next || !position) return;
+  function offset(card){return card.offsetLeft - cards[0].offsetLeft;}
+  function update(){
+    var end = track.scrollWidth - track.clientWidth;
+    var first = cards.findIndex(function(card){return offset(card) + card.offsetWidth > track.scrollLeft + 4;});
+    var last = cards.findIndex(function(card){return offset(card) + card.offsetWidth > track.scrollLeft + track.clientWidth + 4;});
+    if (last < 0) last = cards.length;
+    last = Math.max(first + 1, last);
+    position.textContent = (first + 1 === last ? String(last) : (first + 1) + '–' + last) + ' of ' + cards.length;
+    previous.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= end - 2;
+  }
+  function move(direction){
+    var step = cards.length > 1 ? offset(cards[1]) : track.clientWidth;
+    track.scrollBy({left:direction * step,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+  }
+  previous.addEventListener('click',function(){move(-1);});
+  next.addEventListener('click',function(){move(1);});
+  track.addEventListener('scroll',update,{passive:true});
+  track.addEventListener('keydown',function(event){
+    if(event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  window.addEventListener('resize',update);
+  update();
 })();
 
 /* ---------- typewriter ---------- */
