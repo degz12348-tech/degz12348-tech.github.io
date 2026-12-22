@@ -636,6 +636,7 @@ figure.shot figcaption{
 .video-grid::-webkit-scrollbar{height:4px}
 .video-grid::-webkit-scrollbar-thumb{background:var(--accent-deep);border-radius:99px}
 .video-card{flex:0 0 min(365px,85%);min-width:0;margin:0;scroll-snap-align:start;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--bg-1)}
+.video-card.featured{border-color:var(--accent-deep)}
 .video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
 .video-card figcaption{padding:16px}
 .video-card .video-kind{display:block;color:var(--accent);font:11px var(--font-mono);margin-bottom:7px}
@@ -1090,6 +1091,13 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
     </div>
   </div>
   <div class="video-grid" id="video-gallery" tabindex="0" aria-label="AI video gallery, swipe or use arrow controls to explore">
+    <figure class="video-card featured">
+      <video controls playsinline preload="none" poster="assets/videos/presyo-explainer.webp" aria-label="Philippine Poverty Line 2026">
+        <source src="assets/videos/presyo-explainer.mp4" type="video/mp4">
+        <a href="assets/videos/presyo-explainer.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Featured video · Consumer education · 1:37</span><h3>Philippine Poverty Line 2026</h3><p>Why ₱96 a day isn't enough. An English-language explainer about the cost of everyday needs.</p><a class="proj-live" href="https://www.youtube.com/watch?v=Z5fD4qJ1UPI" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
+    </figure>
     <figure class="video-card landscape">
       <video controls playsinline preload="none" poster="assets/videos/ai-video-editor.webp" aria-label="AI Video Editor Explainer">
         <source src="assets/videos/ai-video-editor.mp4" type="video/mp4">
@@ -1124,13 +1132,6 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
         <a href="assets/videos/how-ai-evolved.mp4">Watch the video</a>
       </video>
       <figcaption><span class="video-kind">Educational storytelling · 1:02</span><h3>How AI Evolved</h3><p>A short overview of the evolution of artificial intelligence.</p></figcaption>
-    </figure>
-    <figure class="video-card">
-      <video controls playsinline preload="none" poster="assets/videos/presyo-explainer.webp" aria-label="Philippine Poverty Line 2026">
-        <source src="assets/videos/presyo-explainer.mp4" type="video/mp4">
-        <a href="assets/videos/presyo-explainer.mp4">Watch the video</a>
-      </video>
-      <figcaption><span class="video-kind">Consumer education · 1:37</span><h3>Philippine Poverty Line 2026</h3><p>An English-language explainer examining why ₱96 a day may not cover everyday needs.</p><a class="proj-live" href="https://www.youtube.com/watch?v=Z5fD4qJ1UPI" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
     </figure>
     <figure class="video-card">
       <video controls playsinline preload="none" poster="assets/videos/sea-residences.webp" aria-label="Sea Residences property marketing video">
