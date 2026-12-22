@@ -75,9 +75,9 @@ STACK
 
 TEACHING
 
-  Practical AI App Development — free live weekly training taking
-  non-programmers from an idea to a deployed AI application using AI
-  coding agents.
+  Practical AI App Development — hands-on AI training, workshops, and
+  webinars helping non-programmers build and deploy applications using
+  AI coding agents.
 
 
 EDUCATION

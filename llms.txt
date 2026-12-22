@@ -67,8 +67,9 @@ Railway, Docker, REST APIs, webhooks, HTML/CSS.
 
 ## Teaching
 
-Runs a free live weekly training, *Practical AI App Development*, taking
-non-programmers from an idea to a deployed AI application using AI coding agents.
+Conducts practical AI training, workshops, and webinars through
+*Practical AI App Development*, helping non-programmers build and deploy
+applications using AI coding agents.
 
 ## Hire me
 
