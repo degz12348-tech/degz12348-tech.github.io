@@ -641,6 +641,13 @@ figure.shot figcaption{
 .video-card .video-kind{display:block;color:var(--accent);font:11px var(--font-mono);margin-bottom:7px}
 .video-card h3{font-size:clamp(16px,2vw,21px);margin:0 0 7px}
 .video-card p{font-size:13px;line-height:1.6;color:var(--fg-dim);margin:0}
+.video-channel{margin:0 0 24px}
+.video-card .proj-live{font-size:11.5px}
+.video-more{margin-top:24px;padding:18px 20px;border:1px solid var(--line-soft);border-radius:8px;background:var(--bg-1)}
+.video-more h3{font-size:16px;margin:0 0 8px}
+.video-more ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.video-more a{font-size:13px;color:var(--fg);text-decoration:none}
+.video-more a:hover{color:var(--accent)}
 @media(max-width:760px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.video-grid{grid-template-columns:1fr}.video-card.landscape{grid-column:span 1}}
 
@@ -1070,6 +1077,7 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
   <p class="kicker"><b>AI Content &amp; Video</b></p>
   <h2 id="ai-video-heading">From an idea to a finished video.</h2>
   <p class="sub">A selection of AI-assisted videos I created across educational explainers, visual storytelling, editing experiments and real estate marketing. Play each video to explore the finished work.</p>
+  <p class="video-channel"><a class="proj-live" href="https://www.youtube.com/@diegoarbiz4464" target="_blank" rel="noopener">Explore my YouTube channel ↗</a></p>
   <div class="video-grid">
     <figure class="video-card landscape">
       <video controls playsinline preload="none" poster="assets/videos/ai-video-editor.webp" aria-label="AI Video Editor Explainer">
@@ -1090,14 +1098,14 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
         <source src="assets/videos/time-value-of-money.mp4" type="video/mp4">
         <a href="assets/videos/time-value-of-money.mp4">Watch the video</a>
       </video>
-      <figcaption><span class="video-kind">Financial education · 6:24</span><h3>Time Value of Money</h3><p>An educational explainer about how money's value changes over time.</p></figcaption>
+      <figcaption><span class="video-kind">Financial education · 6:24</span><h3>Time Value of Money</h3><p>A Filipino-language explainer on saving, compound interest and the time value of money.</p><a class="proj-live" href="https://www.youtube.com/watch?v=QPqflc7tyX0" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
     </figure>
     <figure class="video-card landscape">
-      <video controls playsinline preload="none" poster="assets/videos/portfolio-explainer.webp" aria-label="Portfolio Explainer">
+      <video controls playsinline preload="none" poster="assets/videos/portfolio-explainer.webp" aria-label="Build a Portfolio Website with AI">
         <source src="assets/videos/portfolio-explainer.mp4" type="video/mp4">
         <a href="assets/videos/portfolio-explainer.mp4">Watch the video</a>
       </video>
-      <figcaption><span class="video-kind">Personal branding · 1:53</span><h3>Portfolio Explainer</h3><p>A video introduction to my work and background in AI and automation.</p></figcaption>
+      <figcaption><span class="video-kind">AI tutorial · 1:53</span><h3>Build a Portfolio Website with AI</h3><p>A short tutorial on creating and publishing a portfolio website with AI and GitHub.</p><a class="proj-live" href="https://www.youtube.com/watch?v=pm-94CovFiY" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
     </figure>
     <figure class="video-card">
       <video controls playsinline preload="none" poster="assets/videos/how-ai-evolved.webp" aria-label="How AI Evolved">
@@ -1107,11 +1115,11 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
       <figcaption><span class="video-kind">Educational storytelling · 1:02</span><h3>How AI Evolved</h3><p>A short overview of the evolution of artificial intelligence.</p></figcaption>
     </figure>
     <figure class="video-card">
-      <video controls playsinline preload="none" poster="assets/videos/presyo-explainer.webp" aria-label="Presyo Explainer">
+      <video controls playsinline preload="none" poster="assets/videos/presyo-explainer.webp" aria-label="Philippine Poverty Line 2026">
         <source src="assets/videos/presyo-explainer.mp4" type="video/mp4">
         <a href="assets/videos/presyo-explainer.mp4">Watch the video</a>
       </video>
-      <figcaption><span class="video-kind">Consumer education · 1:37</span><h3>Presyo Explainer</h3><p>An English-language explainer exploring prices and everyday consumer topics.</p></figcaption>
+      <figcaption><span class="video-kind">Consumer education · 1:37</span><h3>Philippine Poverty Line 2026</h3><p>An English-language explainer examining why ₱96 a day may not cover everyday needs.</p><a class="proj-live" href="https://www.youtube.com/watch?v=Z5fD4qJ1UPI" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
     </figure>
     <figure class="video-card">
       <video controls playsinline preload="none" poster="assets/videos/sea-residences.webp" aria-label="Sea Residences property marketing video">
@@ -1127,6 +1135,14 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
       </video>
       <figcaption><span class="video-kind">Research and storytelling · 2:32</span><h3>Pax Silica</h3><p>An explainer examining the Pax Silica initiative.</p></figcaption>
     </figure>
+  </div>
+  <div class="video-more">
+    <h3>More published explainers</h3>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=yabVuxaJ6v4" target="_blank" rel="noopener">Bakit sa Clark? · Pax Silica, Part 2 (8:19) ↗</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ST7hX6MmGgk" target="_blank" rel="noopener">The 500-year history of gambling in the Philippines (2:51) ↗</a></li>
+      <li><a href="https://www.youtube.com/shorts/dk2yc4TVqY0" target="_blank" rel="noopener">The MV Doña Paz tragedy (1987) ↗</a></li>
+    </ul>
   </div>
 </section>
 
