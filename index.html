@@ -631,6 +631,19 @@ figure.shot figcaption{
 }
 @media(prefers-reduced-motion:reduce){.shots{scroll-behavior:auto}figure.shot{transition:none}}
 
+/* ---------- AI video portfolio ---------- */
+.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.video-card{min-width:0;margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--bg-1)}
+.video-card.landscape{grid-column:span 2}
+.video-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
+.video-card.landscape video{aspect-ratio:16/9}
+.video-card figcaption{padding:16px}
+.video-card .video-kind{display:block;color:var(--accent);font:11px var(--font-mono);margin-bottom:7px}
+.video-card h3{font-size:clamp(16px,2vw,21px);margin:0 0 7px}
+.video-card p{font-size:13px;line-height:1.6;color:var(--fg-dim);margin:0}
+@media(max-width:760px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.video-grid{grid-template-columns:1fr}.video-card.landscape{grid-column:span 1}}
+
 /* ---------- history ---------- */
 .hist{display:flex;flex-direction:column}
 .stint{
@@ -835,6 +848,7 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
     <div class="navlinks">
       <a href="#" data-desk data-opt>Desk</a>
       <a href="#work" data-opt>Work</a>
+      <a href="#ai-video" data-opt>AI Video</a>
       <a href="#history" data-opt>History</a>
       <a href="#stack" data-opt>Stack</a>
       <a href="/resume.html" data-opt>Résumé</a>
@@ -1048,6 +1062,71 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ==================== AI VIDEO ==================== -->
+<section class="wrap rv" id="ai-video" aria-labelledby="ai-video-heading">
+  <p class="kicker"><b>AI Content &amp; Video</b></p>
+  <h2 id="ai-video-heading">From an idea to a finished video.</h2>
+  <p class="sub">A selection of AI-assisted videos I created across educational explainers, visual storytelling, editing experiments and real estate marketing. Play each video to explore the finished work.</p>
+  <div class="video-grid">
+    <figure class="video-card landscape">
+      <video controls playsinline preload="none" poster="assets/videos/ai-video-editor.webp" aria-label="AI Video Editor Explainer">
+        <source src="assets/videos/ai-video-editor.mp4" type="video/mp4">
+        <a href="assets/videos/ai-video-editor.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">AI content production · 1:02</span><h3>AI Video Editor Explainer</h3><p>An explainer exploring AI-assisted video editing and content creation.</p></figcaption>
+    </figure>
+    <figure class="video-card landscape">
+      <video controls playsinline preload="none" poster="assets/videos/before-after-ai.webp" aria-label="Before and After AI">
+        <source src="assets/videos/before-after-ai.mp4" type="video/mp4">
+        <a href="assets/videos/before-after-ai.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Editing experiment · 1:22</span><h3>Before &amp; After AI</h3><p>A visual experiment exploring AI-assisted transformations and editing.</p></figcaption>
+    </figure>
+    <figure class="video-card landscape">
+      <video controls playsinline preload="none" poster="assets/videos/time-value-of-money.webp" aria-label="Time Value of Money Explainer">
+        <source src="assets/videos/time-value-of-money.mp4" type="video/mp4">
+        <a href="assets/videos/time-value-of-money.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Financial education · 6:24</span><h3>Time Value of Money</h3><p>An educational explainer about how money's value changes over time.</p></figcaption>
+    </figure>
+    <figure class="video-card landscape">
+      <video controls playsinline preload="none" poster="assets/videos/portfolio-explainer.webp" aria-label="Portfolio Explainer">
+        <source src="assets/videos/portfolio-explainer.mp4" type="video/mp4">
+        <a href="assets/videos/portfolio-explainer.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Personal branding · 1:53</span><h3>Portfolio Explainer</h3><p>A video introduction to my work and background in AI and automation.</p></figcaption>
+    </figure>
+    <figure class="video-card">
+      <video controls playsinline preload="none" poster="assets/videos/how-ai-evolved.webp" aria-label="How AI Evolved">
+        <source src="assets/videos/how-ai-evolved.mp4" type="video/mp4">
+        <a href="assets/videos/how-ai-evolved.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Educational storytelling · 1:02</span><h3>How AI Evolved</h3><p>A short overview of the evolution of artificial intelligence.</p></figcaption>
+    </figure>
+    <figure class="video-card">
+      <video controls playsinline preload="none" poster="assets/videos/presyo-explainer.webp" aria-label="Presyo Explainer">
+        <source src="assets/videos/presyo-explainer.mp4" type="video/mp4">
+        <a href="assets/videos/presyo-explainer.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Consumer education · 1:37</span><h3>Presyo Explainer</h3><p>An English-language explainer exploring prices and everyday consumer topics.</p></figcaption>
+    </figure>
+    <figure class="video-card">
+      <video controls playsinline preload="none" poster="assets/videos/sea-residences.webp" aria-label="Sea Residences property marketing video">
+        <source src="assets/videos/sea-residences.mp4" type="video/mp4">
+        <a href="assets/videos/sea-residences.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Real estate marketing · 1:10</span><h3>Sea Residences</h3><p>A property showcase featuring the Mall of Asia view, with voiceover.</p></figcaption>
+    </figure>
+    <figure class="video-card">
+      <video controls playsinline preload="none" poster="assets/videos/pax-silica.webp" aria-label="Pax Silica Explainer">
+        <source src="assets/videos/pax-silica.mp4" type="video/mp4">
+        <a href="assets/videos/pax-silica.mp4">Watch the video</a>
+      </video>
+      <figcaption><span class="video-kind">Research and storytelling · 2:32</span><h3>Pax Silica</h3><p>An explainer examining the Pax Silica initiative.</p></figcaption>
+    </figure>
   </div>
 </section>
 
