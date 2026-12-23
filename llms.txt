@@ -44,6 +44,13 @@ contributor (67 of 88 commits): built the Slack integration (multi-workspace
 auth, Events API, DM discovery, sync), WhatsApp capture fixes and a Playwright
 UI test suite for a REST/WebSocket messaging command center on Railway.
 
+**Vibey** (VibeCodingPH Learn, 2026) — Co-developed a robot chatbot for learning
+and course discovery. Public quick-guide recommendations; Gemini conversational
+mode for authenticated learners when enabled, bounded conversation history,
+catalog-grounded platform answers, English/Taglish support and server-side
+usage limits. JavaScript, Gemini API, Cloudflare Workers.
+Try it: https://learn.vibecodingph.com/courses/?guide=1
+
 ## Background
 
 Automation & AI Technical Specialist (2024–2025) · Online Business Manager
