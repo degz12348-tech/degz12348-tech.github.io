@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vibey | Website chatbot for Filipino businesses</title>
+  <meta name="description" content="Try Vibey in English and Taglish. Give your website visitors instant answers about hours, prices and services using your own FAQs. Build a free chat widget.">
+  <link rel="canonical" href="https://degz12348-tech.github.io/vibey/">
+  <meta name="theme-color" content="#f8fcf9">
+  <meta property="og:title" content="Meet Vibey | Website chatbot for Filipino businesses">
+  <meta property="og:description" content="Try a conversation, write your answers and add Vibey to your website.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://degz12348-tech.github.io/vibey/">
+  <meta property="og:image" content="https://degz12348-tech.github.io/vibey/vibey.webp">
+  <link rel="icon" href="vibey.webp">
+  <link rel="preload" href="plusjakartasans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="widget.js" id="vibey-script" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21.5 11.7a9.4 9.4 0 0 1-13.7 8.4L2 21.7l1.7-5.5a9.5 9.5 0 1 1 17.8-4.5Z"/><path d="M8 11h.02M12 11h.02M16 11h.02" stroke-width="2.8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" stroke-width="2.7"/></symbol>
+    <symbol id="mug" viewBox="0 0 24 24"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 1 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></symbol>
+    <symbol id="clinic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8m-4-4h8"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 1 1 8 0v4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C18 11 21 14 32 16 21 18 18 21 16 32 14 21 11 18 0 16 11 14 14 11 16 0"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <a href="#home" class="wordmark"><span class="mark" aria-hidden="true"><i></i></span>Vibey</a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#demo">Live demo</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <button class="button primary nav-cta" data-build>Get Vibey <svg><use href="#diagonal"/></svg></button>
+      <button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="home">
+    <section class="intro" aria-labelledby="headline">
+      <div class="wrap hero">
+        <div class="pitch">
+          <div class="badge"><span class="flag" aria-hidden="true"></span>Made for Filipino businesses</div>
+          <h1 id="headline">Meet <span>Vibey.<svg viewBox="0 0 330 25" aria-hidden="true"><path d="M6 20Q139 -6 320 13Q235 8 80 22" fill="none" stroke="#ffab43" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+          <p>Your friendly website chatbot that answers customer questions in English and Taglish, even when you&#8217;re closed.</p>
+          <div class="actions">
+            <a href="#demo" class="button primary"><svg><use href="#chat"/></svg>Try live demo</a>
+            <button class="button secondary" data-build><svg><use href="#code"/></svg>Add to website</button>
+          </div>
+          <div class="ticks"><span><svg><use href="#check"/></svg>Free to embed</span><span><svg><use href="#check"/></svg>No sign-up needed</span></div>
+        </div>
+        <div class="stage" aria-label="Vibey answering a sample question about store hours">
+          <div class="orb"></div>
+          <div class="shadow"></div>
+          <img class="mascot" src="vibey.webp" width="1060" height="1060" alt="Vibey, a smiling teal robot, waving hello" fetchpriority="high">
+          <svg class="spark large"><use href="#spark"/></svg><svg class="spark tiny"><use href="#spark"/></svg>
+          <svg class="spark small"><use href="#spark"/></svg>
+          <div class="balloon ask">Open pa po kayo?</div>
+          <div class="balloon response">Yes po! We&#8217;re open until 6 PM. <svg viewBox="0 0 24 24" aria-label="Read"><path d="m1 13 5 5L17 6M9 14l4 4L24 6"/></svg></div>
+        </div>
+      </div>
+    </section>
+    <section id="demo" class="wrap block">
+      <h2>Try Vibey in action<span>.</span></h2>
+      <p class="subtitle">Pick a sample business and ask a question in English or Taglish.</p>
+      <div class="picker" role="group" aria-label="Sample business">
+        <button aria-pressed="true" data-demo="cafe"><svg><use href="#mug"/></svg>Caf&#233;</button>
+        <button aria-pressed="false" data-demo="clinic"><svg><use href="#clinic"/></svg>Dental clinic</button>
+        <button aria-pressed="false" data-demo="shop"><svg><use href="#bag"/></svg>Online shop</button>
+      </div>
+      <div class="showcase">
+        <div class="sample">
+          <img src="cafe.webp" width="880" height="880" loading="lazy" id="photo" alt="">
+          <div><span>Sample business</span><h3 id="business">Kape Tala</h3></div>
+        </div>
+        <vibey-chat id="demo-chat"></vibey-chat>
+      </div>
+      <p class="footnote">This demo uses matching questions and saved replies. Your chats stay in this tab.</p>
+    </section>
+    <section id="how" class="tint">
+      <div class="wrap block">
+        <h2>Make Vibey yours<span>.</span></h2>
+        <div class="steps">
+          <article><span>01</span><h3>Add your answers</h3><p>Write the questions you hear every day and the exact answers you want customers to see.</p></article>
+          <article><span>02</span><h3>Choose where to send visitors</h3><p>Give Vibey a booking page, Messenger link or business email for questions your team needs to handle.</p></article>
+          <article><span>03</span><h3>Paste and publish</h3><p>Copy the snippet into your website&#8217;s HTML. Visitors can open Vibey from the bottom right corner.</p></article>
+        </div>
+        <button class="button primary" data-build>Set up my widget <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="faq" class="wrap block faq">
+      <h2>Questions about Vibey<span>?</span></h2>
+      <details><summary>How does Vibey answer customers?</summary><p>The free widget matches keywords in a visitor&#8217;s message to your saved questions. It shows the answer you wrote, or offers your contact link if it can&#8217;t find a match. You can include English and Filipino phrases as keywords.</p></details>
+      <details><summary>Does the widget use generative AI?</summary><p>The embeddable version uses your approved replies and runs in the browser. Vibey on <a href="https://learn.vibecodingph.com/courses/?guide=1" target="_blank" rel="noopener">VibeCodingPH Learn &#8599;</a> also supports AI chat for signed-in learners when enabled. <a href="mailto:degz12348@gmail.com?subject=Custom%20Vibey%20integration">Contact the team</a> to discuss a custom AI or CRM integration.</p></details>
+      <details><summary>Can I add Vibey to my website?</summary><p>Yes, if your website allows custom JavaScript. Paste the snippet once before the closing <code>&lt;/body&gt;</code> tag or into a custom footer code field. Some site builders restrict scripts by plan. Check the published page after saving.</p></details>
+      <details><summary>How much does it cost?</summary><p>The FAQ widget is free to set up and embed. It needs no account or API key. Custom integrations are scoped separately.</p></details>
+      <details><summary>Where does my information go?</summary><p>Your business details and replies are public in your website code. Leave out passwords, private customer details and API keys. The widget loads its files from this site and handles questions locally. It doesn&#8217;t save transcripts or send them to your inbox.</p></details>
+      <details><summary>How do I update my answers?</summary><p>Copy your existing snippet into the setup tool using &#8220;Load my code&#8221;. Edit the answers and replace the old snippet on your site with the new one.</p></details>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a href="#home" class="wordmark"><span class="mark" aria-hidden="true"><i></i></span>Vibey</a>
+    <span>Originally built for <a href="https://learn.vibecodingph.com/">VibeCodingPH Learn</a> &#183; <a href="https://www.scalewithsystem.com/">Scale With System</a></span>
+    <a href="mailto:degz12348@gmail.com?subject=Vibey%20for%20my%20business">Contact us &#8599;</a>
+  </div></footer>
+  <dialog aria-labelledby="setup-title" id="setup">
+    <div class="dialog-head"><h2 id="setup-title">Add Vibey to your website</h2><button class="icon" id="close" aria-label="Close setup"><svg><use href="#icon-close"/></svg></button></div>
+    <div class="setup-grid">
+      <form id="builder">
+        <label>Business name<input name="business" placeholder="Your business name" required maxlength="65"></label>
+        <label>Website, booking link or email<input name="contact" placeholder="https://&#8230; or hello@yourbusiness.com" required maxlength="450"></label>
+        <div id="answers"></div>
+        <button type="button" id="add"><svg><use href="#plus"/></svg>Add another question</button>
+        <p>Only include public information. Your answers will be visible in your website code.</p>
+        <button class="button primary" type="submit">Get embed code <svg><use href="#code"/></svg></button>
+        <button class="plain" type="button" id="load">Load my code</button>
+      </form>
+      <div id="code-step" hidden>
+        <h3 tabindex="-1">Your widget is ready</h3>
+        <p>Paste this snippet before <code>&lt;/body&gt;</code> or into your site&#8217;s footer code field. Publish, then click Vibey in the bottom right to test it.</p>
+        <label>Embed code<textarea id="snippet" rows="7" readonly></textarea></label>
+        <button type="button" class="button primary" id="copy">Copy code</button>
+        <button type="button" class="plain" id="back">Edit answers</button>
+      </div>
+      <div id="import-step" hidden>
+        <label>Paste your existing Vibey snippet<textarea id="import-code" rows="8" maxlength="60000"></textarea></label>
+        <button type="button" class="button primary" id="import">Load answers</button>
+        <button type="button" class="plain" id="cancel">Back</button>
+      </div>
+      <div class="preview"><h3>Live preview</h3><vibey-chat id="custom-chat"></vibey-chat></div>
+    </div>
+    <p id="feedback" role="status"></p>
+  </dialog>
+  <template id="pair">
+    <fieldset>
+      <legend>Question <span></span></legend>
+      <button type="button" aria-label="Remove question">Remove</button>
+      <label>Customer question<input name="question" required maxlength="120" placeholder="What time do you open?"></label>
+      <label>Answer<textarea name="answer" rows="2" maxlength="600" required placeholder="We&#8217;re open from 9 AM to 6 PM, Monday to Saturday."></textarea></label>
+      <label>Other keywords (optional)<input name="keywords" maxlength="160" placeholder="hours, bukas, oras, closing"></label>
+    </fieldset>
+  </template>
+</body>
+</html>
