@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Degz Arbiz — AI Systems Developer</title>
-<meta name="description" content="AI Systems Developer building LLM-powered applications, evaluation harnesses, and the automation infrastructure that connects AI to real business operations. Philippines-based, remote with APAC, EU and US overlap.">
+<title>Diego “Degz” Arbiz Jr. — AI Systems Developer &amp; Automation Architect in the Philippines</title>
+<meta name="description" content="Diego Arbiz Jr., also known as Degz Arbiz, co-founded Scale With System in the Philippines. Explore his AI sales coaching, CRM automation, and LLM evaluation projects.">
 <meta name="theme-color" content="#000000">
 <meta name="author" content="Diego Arbiz Jr.">
 <link rel="canonical" href="https://degz12348-tech.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://degz12348-tech.github.io/">
-<meta property="og:title" content="Degz Arbiz — AI Systems Developer">
+<meta property="og:title" content="Diego “Degz” Arbiz Jr. — AI Systems Developer &amp; Automation Architect in the Philippines">
 <meta property="og:description" content="I turn AI from prompt experiments into production systems.">
 <meta property="profile:first_name" content="Diego">
 <meta property="profile:last_name" content="Arbiz">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Degz Arbiz, AI Systems Developer, rendered as a green hologram typing on a laptop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Degz Arbiz — AI Systems Developer">
+<meta name="twitter:title" content="Diego “Degz” Arbiz Jr. — AI Systems Developer &amp; Automation Architect in the Philippines">
 <meta name="twitter:description" content="LLM applications, evaluation harnesses, and automation infrastructure built for production.">
 <meta name="twitter:image" content="https://degz12348-tech.github.io/assets/og-card.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -443,6 +443,7 @@ p{margin:0 0 16px}
 
 .stage-inner{position:relative;z-index:3;width:100%;padding-top:clamp(40px,7vw,64px);padding-bottom:clamp(40px,7vw,64px);transform:translate3d(0,var(--copy-parallax),0);will-change:transform}
 .greet{
+  display:block;line-height:1.25;
   font-family:var(--font-display);font-weight:500;
   font-size:clamp(1.15rem,2.6vw,1.65rem);
   color:var(--fg);margin:0 0 14px;letter-spacing:-.01em;
@@ -510,7 +511,7 @@ p{margin:0 0 16px}
   letter-spacing:-.035em;color:var(--fg-strong);
   margin:0 0 22px;max-width:19ch;text-wrap:balance;
 }
-.hero h1 em{font-style:normal;color:var(--accent)}
+.specialty{display:block}
 .hero .lede{font-size:1.06rem;color:var(--fg-dim);max-width:60ch;margin:0 0 30px}
 .idrow{display:flex;gap:clamp(22px,4vw,38px);align-items:flex-start}
 .idcol{flex:1;min-width:0}
@@ -885,9 +886,10 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
 
   <div class="stage-inner">
     <div class="wrap hero">
-      <p class="greet">Hello, I'm <em>Degz Arbiz</em></p>
-
-      <h1>AI Systems Developer for LLM apps and automation</h1>
+      <h1>
+        <span class="greet"><em>Diego “Degz” Arbiz Jr.</em></span>
+        <span class="specialty">AI Systems Developer &amp; Automation Architect in the Philippines</span>
+      </h1>
 
       <p class="typed" aria-hidden="true">
         <span class="lead-in">I build</span>
@@ -2093,7 +2095,7 @@ function laptopIn(w, h){
   }
 
   /* ---------- hero intro, plays as the boot screen lifts ---------- */
-  var h1Words = split(document.querySelector('.hero h1'));
+  var h1Words = split(document.querySelector('.hero .specialty'));
   var intro = gsap.timeline({paused:true, defaults:{ease:'expo.out', duration:1.1}});
   intro.from('.figure', {opacity:0, duration:1.8, ease:'power2.out'}, 0)
        .from('nav .brand, nav .navlinks > *', {opacity:0, y:-12, stagger:.05, duration:.8}, .1)
@@ -2499,7 +2501,7 @@ function laptopIn(w, h){
   "@type":"Person",
   "name":"Diego Arbiz Jr.",
   "alternateName":"Degz Arbiz",
-  "jobTitle":"AI Systems Developer",
+  "jobTitle":"AI Systems Developer & Automation Architect",
   "description":"AI Systems Developer and automation architect building LLM-powered applications, evaluation harnesses, and workflow infrastructure.",
   "url":"https://degz12348-tech.github.io",
   "email":"mailto:degz12348@gmail.com",
