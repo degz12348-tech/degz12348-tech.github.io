@@ -196,7 +196,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:70px}
 /* ---------- shared section furniture ---------- */
 main{position:relative;z-index:1;overflow-x:hidden;overflow-x:clip}  /* section glows must not widen the page on iOS */
 section{padding:clamp(58px,7vw,78px) 0}
-section[id]{scroll-margin-top:70px}
+section[id],.proj[id]{scroll-margin-top:70px}
 
 /* Each section carries its own soft aura, so the green doesn't die with the hero.
    `isolation` keeps the ::before behind this section's own text but above the
@@ -1039,24 +1039,28 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
       <div class="tags"><span class="tag">TypeScript</span><span class="tag">Slack API</span><span class="tag">WebSockets</span><span class="tag">Playwright</span><span class="tag">Railway</span><span class="tag">Automation</span></div>
     </div>
 
-    <div class="proj">
+    <div class="proj" id="vibecodingph-learn">
       <div class="proj-head">
-        <div class="proj-title"><span class="proj-name">VibeCodingPH Learn · Scale With System</span><h3>Co-built a practical AI learning platform for Filipino learners</h3></div>
+        <div class="proj-title"><span class="proj-name">VibeCodingPH Learn · Scale With System</span><h3>Co-built a platform where Filipinos learn AI through practical projects</h3></div>
         <span class="when">2026 · live</span>
       </div>
       <p>
-        VibeCodingPH Learn is an AI education platform created with Kat to help beginners
-        develop practical AI skills, build projects, and prepare for online work.
-        The application combines structured learning paths, free lessons and paid programs,
-        learner authentication, saved progress, certificates, protected content, and
-        Xendit checkout. It runs on Cloudflare Workers with a D1 database.
+        Kat and I built VibeCodingPH Learn for beginners. In one free exercise, learners
+        use AI to draft a reply about a delayed order, then check whether the draft promises
+        a delivery date the seller hasn&rsquo;t confirmed. From there, they can follow the eight-step Free Academy roadmap
+        or explore paid programs in AI Mastery and project development.
+      </p>
+      <p>
+        The platform saves each learner&rsquo;s progress, issues certificates and uses
+        Xendit for payments. We built it on Cloudflare Workers and D1.
       </p>
       <div class="case-facts" aria-label="VibeCodingPH Learn summary">
         <div class="case-fact"><span class="k">Role</span><span class="v">Co-developer and AI educator</span></div>
-        <div class="case-fact"><span class="k">Scope</span><span class="v">Learning platform, projects and resources</span></div>
+        <div class="case-fact"><span class="k">Scope</span><span class="v">Free Academy, AI Mastery and project programs</span></div>
         <div class="case-fact"><span class="k">Infrastructure</span><span class="v">Cloudflare Workers + D1</span></div>
       </div>
-      <a class="proj-live" href="https://learn.vibecodingph.com/" target="_blank" rel="noopener">Open VibeCodingPH Learn ↗</a>
+      <a class="proj-live" href="https://learn.vibecodingph.com/" target="_blank" rel="noopener">Open VibeCodingPH Learn ↗</a><br>
+      <a class="proj-live" href="https://learn.vibecodingph.com/start/#customer-reply" target="_blank" rel="noopener">Try the free customer reply exercise ↗</a>
       <div class="tags"><span class="tag">JavaScript</span><span class="tag">Cloudflare Workers</span><span class="tag">D1</span><span class="tag">Xendit</span><span class="tag">Access control</span><span class="tag">AI education</span></div>
       <div class="shot-rail">
         <div class="shot-rail-head">
@@ -1068,12 +1072,20 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
         </div>
         <div class="shots" tabindex="0" aria-label="VibeCodingPH Learn public pages">
           <figure class="shot">
-            <img src="assets/vibecodingph-home.webp" alt="VibeCodingPH Learn homepage introducing practical AI skills and project-based learning." width="1440" height="900" loading="lazy">
-            <figcaption>Homepage — practical AI education</figcaption>
+            <img src="assets/vibecodingph-home.webp" alt="VibeCodingPH Learn homepage with links to courses, learning paths, projects and resources." width="1440" height="900" loading="lazy">
+            <figcaption>Homepage and course navigation</figcaption>
           </figure>
           <figure class="shot">
-            <img src="assets/vibecodingph-courses.webp" alt="Free Academy course catalog with learning stages from discovering direction to building projects." width="1440" height="900" loading="lazy">
-            <figcaption>Course catalog — structured learning stages</figcaption>
+            <img src="assets/vibecodingph-projects.webp" alt="Examples of websites, AI assistants, business tools and automated workflows learners can build." width="1440" height="900" loading="lazy">
+            <figcaption>Project examples: websites, AI assistants and automations</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/vibecodingph-paths.webp" alt="Three paths on VibeCodingPH Learn: Free Academy, AI Mastery and Project Programs." width="1440" height="900" loading="lazy">
+            <figcaption>Free Academy, AI Mastery and Project Programs</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/vibecodingph-task.webp" alt="Free lesson asking learners to check an AI reply for an unconfirmed delivery date." width="1440" height="900" loading="lazy">
+            <figcaption>Free exercise: check an AI-drafted customer reply</figcaption>
           </figure>
         </div>
       </div>
