@@ -4,7 +4,7 @@
 > and the workflow infrastructure that connects AI models to CRMs, marketing
 > platforms, and real business operations.
 
-- Location: Calabarzon, Philippines
+- Location: Tagum City, Davao del Norte, Philippines
 - Remote: yes, overlaps APAC / EU / US hours
 - Status: available for contract and full-time work
 - Email: degz12348@gmail.com
@@ -77,6 +77,10 @@ Railway, Docker, REST APIs, webhooks, HTML/CSS.
 Conducts practical AI training, workshops, and webinars through
 *Practical AI App Development*, helping non-programmers build and deploy
 applications using AI coding agents.
+
+## Services in Tagum City
+
+- [AI and CRM automation for Tagum City businesses](https://degz12348-tech.github.io/ai-crm-automation-tagum-city/): GoHighLevel lead capture, follow-up, appointment scheduling, and sales handoffs.
 
 ## Hire me
 
