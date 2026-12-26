@@ -116,16 +116,42 @@ footer .r{margin-left:auto}
 /* clean printing / PDF export */
 @media print{
   :root{--bg-0:#fff;--fg:#222;--fg-strong:#000;--fg-dim:#555;--accent:#0a6b2f;--accent-soft:#0a6b2f;--accent-deep:#0a6b2f;--cream:#000;--line-soft:#ddd;--line:#ccc;--bg-1:#fff}
-  body{font-size:10.5pt;background:#fff;color:#222}
-  .bar{display:none}
-  .meta div{background:#fff;border:0}
-  .meta{border:1px solid #ddd}
-  section{padding-top:20px;break-inside:avoid}
-  .role-row{break-inside:avoid}
-  h1{font-size:22pt}
-  .mug{width:72px;height:72px}
+  @page{margin:12mm}
+  body{font-size:10.5pt;line-height:1.35;background:#fff;color:#222}
+  /* Repeat the white space on each page without Chrome's date and URL. */
+  @supports (box-decoration-break:clone){
+    @page{margin:0 12mm}
+    body{padding:12mm 0;box-decoration-break:clone}
+  }
+  .bar,footer{display:none}
+  .sheet{max-width:none;padding:0}
+  header.top{padding:0}
+  .idrow{margin-bottom:10pt;align-items:center;flex-direction:row}
+  h1{font-size:22pt;margin-bottom:4pt}
+  .role{margin:0;font-size:10pt}
+  .mug{width:44pt;height:44pt}
+  .meta{grid-template-columns:repeat(3,1fr);margin:0;border:1px solid var(--line);background:white}
+  .meta div{background:white;padding:5pt 8pt}
+  .meta dt{font-size:7.5pt;margin:0}
+  .meta dd{font-size:8.5pt;line-height:1.35}
+  .meta dd a{border:0}
+  .summary{max-width:none;margin:10pt 0 0}
+  /* Let each section flow across pages, keeping the heading with its first entry. */
+  section{padding-top:12pt}
+  h2{break-after:avoid;font-size:10pt;font-weight:600;margin:0 0 4pt}
+  .role-row,.skill{
+    break-inside:avoid;grid-template-columns:80pt 1fr;gap:10pt;padding:5pt 0;
+  }
+  .role-row .when,.skill .h{font-size:8.5pt;padding:0}
+  h3{font-size:11pt}
+  .org{font-size:9pt;margin:1pt 0 4pt}
+  .role-row ul,.role-row p{font-size:10pt;line-height:1.35}
+  .role-row li{margin:0 0 2pt}
+  .skill{padding:4pt 0}
+  .skill .b{font-size:9pt;line-height:1.4}
+  .certs{break-inside:avoid}
+  .certs span{font-size:9pt;padding:2pt 6pt}
   a{text-decoration:none}
-  footer{border-top:1px solid #ddd}
 }
 </style>
 </head>
