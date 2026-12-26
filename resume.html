@@ -35,12 +35,13 @@ a{color:inherit}
 .bar{border-bottom:1px solid var(--line-soft);position:sticky;top:0;background:rgba(0,0,0,.8);backdrop-filter:blur(14px);z-index:10}
 .bar .sheet{display:flex;align-items:center;gap:18px;height:54px}
 .bar a{font-family:var(--font-mono);font-size:12px;color:var(--fg-dim);text-decoration:none;white-space:nowrap;transition:color .2s var(--ease)}
+.bar .download{color:var(--accent)}
 .bar a:hover{color:var(--accent)}
 .bar .right{margin-left:auto;display:flex;gap:16px}
 @media(max-width:520px){.bar .sheet{gap:10px}.bar .right{gap:12px}.bar [data-secondary]{display:none}}
 
 /* masthead */
-header.top{padding:clamp(40px,7vw,68px) 0 30px}
+header.top{padding-block:clamp(32px,5vw,48px) 12px}
 .idrow{display:flex;gap:clamp(20px,4vw,34px);align-items:flex-start;margin-bottom:22px}
 .idcol{flex:1;min-width:0}
 .mug{
@@ -55,12 +56,14 @@ h1{
   font-size:clamp(2rem,5.6vw,3rem);line-height:1.03;letter-spacing:-.035em;
   color:var(--cream);margin:0 0 8px;
 }
-.role{font-family:var(--font-mono);font-size:13px;color:var(--accent);margin:0 0 22px}
+.role{font-family:var(--font-mono);font-size:13px;color:var(--accent);margin:0}
 .meta{
   display:grid;gap:1px;background:var(--line-soft);
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;
 }
+@media(max-width:720px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:484px){.meta{grid-template-columns:1fr}.bar .right a:first-child{display:none}}
 .meta div{background:#050708;padding:13px 16px}
 .meta dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-dim);margin:0 0 4px}
 .meta dd{margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--fg-strong);overflow-wrap:anywhere}
@@ -113,45 +116,87 @@ footer{
 }
 footer .r{margin-left:auto}
 
-/* clean printing / PDF export */
+/* A compact, two-page resume on A4 and US Letter. */
+.print-only{display:none}
 @media print{
-  :root{--bg-0:#fff;--fg:#222;--fg-strong:#000;--fg-dim:#555;--accent:#0a6b2f;--accent-soft:#0a6b2f;--accent-deep:#0a6b2f;--cream:#000;--line-soft:#ddd;--line:#ccc;--bg-1:#fff}
   @page{margin:12mm}
-  body{font-size:10.5pt;line-height:1.35;background:#fff;color:#222}
-  /* Repeat the white space on each page without Chrome's date and URL. */
+  :root{
+    --fg:#253341;--fg-strong:#101f2b;--fg-dim:#364856;--cream:var(--fg-strong);
+    --accent:#00634e;--accent-soft:var(--accent);--accent-deep:var(--accent);
+    --line-soft:#c6d3d3;
+  }
+  body{font:10pt/1.28 var(--font-sans);color:var(--fg);background:white}
+  /* Keep the browser's own URL and date out of the page margins. */
   @supports (box-decoration-break:clone){
-    @page{margin:0 12mm}
+    @page{margin:0 13mm}
     body{padding:12mm 0;box-decoration-break:clone}
   }
-  .bar,footer{display:none}
+  .bar,footer,.meta dt{display:none}
   .sheet{max-width:none;padding:0}
-  header.top{padding:0}
-  .idrow{margin-bottom:10pt;align-items:center;flex-direction:row}
-  h1{font-size:22pt;margin-bottom:4pt}
-  .role{margin:0;font-size:10pt}
-  .mug{width:44pt;height:44pt}
-  .meta{grid-template-columns:repeat(3,1fr);margin:0;border:1px solid var(--line);background:white}
-  .meta div{background:white;padding:5pt 8pt}
-  .meta dt{font-size:7.5pt;margin:0}
-  .meta dd{font-size:8.5pt;line-height:1.35}
-  .meta dd a{border:0}
-  .summary{max-width:none;margin:10pt 0 0}
-  /* Let each section flow across pages, keeping the heading with its first entry. */
-  section{padding-top:12pt}
-  h2{break-after:avoid;font-size:10pt;font-weight:600;margin:0 0 4pt}
-  .role-row,.skill{
-    break-inside:avoid;grid-template-columns:80pt 1fr;gap:10pt;padding:5pt 0;
-  }
-  .role-row .when,.skill .h{font-size:8.5pt;padding:0}
-  h3{font-size:11pt}
-  .org{font-size:9pt;margin:1pt 0 4pt}
-  .role-row ul,.role-row p{font-size:10pt;line-height:1.35}
-  .role-row li{margin:0 0 2pt}
-  .skill{padding:4pt 0}
-  .skill .b{font-size:9pt;line-height:1.4}
-  .certs{break-inside:avoid}
-  .certs span{font-size:9pt;padding:2pt 6pt}
   a{text-decoration:none}
+  header.top{padding:0;position:relative;border-top:3pt solid var(--accent)}
+  .idrow{display:block;margin:12pt 0 0}
+  .mug{position:absolute;top:11pt;right:0;width:62pt;height:70pt;border:0;border-radius:4pt;filter:grayscale(1)}
+  h1{margin:0 0 3pt;font-size:26pt;line-height:1}
+  .role{margin:0;color:var(--accent);font:600 12pt/1.2 var(--font-sans)}
+  .meta{
+    display:grid;grid-template-columns:max-content max-content 1fr;gap:3pt 13pt;
+    margin:8pt 73pt 0 0;border:0;background:none;
+  }
+  .meta div{padding:0;background:none}
+  .meta dd{font:9.2pt/1.3 var(--font-sans);color:var(--fg-dim)}
+  .meta dd a{border:none;color:var(--accent)}
+  .meta div:last-child{grid-area:1/3}
+  .summary{margin:10pt 0 0;max-width:none;color:var(--fg);line-height:1.37}
+  section{padding:10pt 0 0}
+  h2{
+    break-after:avoid;font:700 11pt/1.25 var(--font-sans);
+    letter-spacing:.105em;margin:0 0 4pt;color:var(--accent);gap:9pt;
+  }
+  h2::after{height:0;border-top:1px solid var(--line-soft)}
+  .role-row{display:block;break-inside:avoid;padding:5pt 0}
+  .role-row .when{float:right;padding:1pt 0 0 7pt;white-space:nowrap;font:500 9pt/1.3 var(--font-sans)}
+  h3{font-size:11.5pt;line-height:1.18}
+  .org{font:500 9.3pt/1.26 var(--font-sans);margin:1pt 0 3pt}
+  .role-row ul,.role-row p{font-size:10pt;line-height:1.3}
+  .role-row ul{padding-left:12pt}
+  .summary,.role-row li,.role-row p{text-wrap:pretty}
+  .role-row li{margin-bottom:1pt}
+  .role-row li:last-child{margin:0}
+  .role-row li::marker{font-size:8pt}
+  .experience h3,.experience .org{display:inline}
+  .experience .org::before{content:"  /  ";white-space:pre;color:#778c90}
+  .role-row ul,.role-row p{margin-top:3pt}
+  .experience .role-row{padding:9pt 0}
+  .experience ul,.experience p{font-size:10.5pt}
+  .projects .org{margin:2pt 0 0}
+  .projects .role-row{padding:5pt 0}
+  .projects .role-row ul{margin-top:2pt}
+  .experience .role-row:last-child .org{display:block}
+  .experience .role-row:last-child .org::before{content:none}
+  .projects{break-before:page;padding:0}
+  .print-only{display:flex;align-items:baseline;justify-content:space-between;border-top:3pt solid var(--accent);padding:10pt 0 12pt}
+  .print-only strong{font:600 13pt var(--font-display);color:var(--fg-strong)}
+  .print-only a{color:var(--accent);font-size:9pt}
+  .skill{grid-template-columns:77pt 1fr;gap:5pt;break-inside:avoid;padding:2.5pt 0;border:0}
+  .skill .h,.skill .b,.certs span{font:9.5pt/1.28 var(--font-sans);color:var(--fg)}
+  .skill .h{font-weight:600;letter-spacing:0;text-transform:none;padding:0}
+  .credentials{display:grid;grid-template-columns:1.38fr 1fr;column-gap:19pt;break-inside:avoid}
+  .credentials .education{grid-row:span 2}
+  .credentials .when{float:none;padding:0;font-size:8.5pt}
+  .credentials .role-row{padding:3pt 0}
+  .credentials h3{font-size:10.3pt}
+  .credentials .org{margin-bottom:0}
+  .credentials .skills{display:flex;gap:12pt}
+  .credentials .skill{display:flex;gap:4pt}
+  .certs{display:block}
+  .certs span{display:block;padding:3pt 0;border:0;background:none}
+  @media (min-height:285mm){
+    .experience .role-row{padding:10pt 0}
+    .projects .role-row{padding:7pt 0}
+    .skill{padding:3pt 0}
+    .role-row ul,.role-row p{line-height:1.37}
+  }
 }
 </style>
 </head>
@@ -163,7 +208,8 @@ footer .r{margin-left:auto}
     <span class="right">
       <a href="/resume.txt">resume.txt</a>
       <a href="/resume.json" data-secondary>resume.json</a>
-      <a href="#" onclick="window.print();return false">print / PDF</a>
+      <a href="#" onclick="window.print();return false">Print</a>
+      <a class="download" href="/resume.pdf" download>Download PDF</a>
     </span>
   </div>
 </div>
@@ -187,32 +233,25 @@ footer .r{margin-left:auto}
   </dl>
 
   <p class="summary">
-    AI Systems Developer and automation architect focused on turning AI from prompt
-    experimentation into structured, production-ready systems. I design LLM-powered
-    applications on Claude and other APIs, build the evaluation harnesses that keep
-    their output honest, and architect the workflows, backend logic and API
-    integrations that connect them to CRMs, marketing platforms and operational
-    tooling. 8+ years across digital systems, SaaS environments and business automation.
+    I build AI tools for sales and operations teams, from live coaching during calls to automated lead follow-up.
+    With 8+ years across digital systems, SaaS and business automation, I design prompts, connect business tools through APIs and test model responses before release.
   </p>
 </header>
 
 <main class="sheet">
 
-<section>
+<section class="experience">
   <h2>Experience</h2>
 
   <div class="role-row">
-    <div class="when">Oct 2025 —<br>Present</div>
+    <div class="when">Oct 2025 — Present</div>
     <div>
       <h3>AI Systems Developer</h3>
       <div class="org">Freelance / Self-employed</div>
       <ul>
-        <li>Design and develop AI-powered applications using Claude and other LLM APIs.</li>
-        <li>Translate business requirements into scalable AI logic, prompt architecture and backend workflows.</li>
-        <li>Engineer role-based, constraint-driven instruction frameworks to improve model reliability and consistency.</li>
-        <li>Integrate AI systems with APIs, CRMs and automation platforms into end-to-end solutions.</li>
-        <li>Test, evaluate and optimise AI outputs for accuracy and production-level performance.</li>
-        <li>Architect reusable AI components and modular workflow systems, documented for maintainability.</li>
+        <li>Build applications with Claude and other LLM APIs and integrate them with CRMs and marketing tools.</li>
+        <li>Design role-based prompts and reusable AI workflows that follow business rules.</li>
+        <li>Write automated evaluations to catch inaccurate or inconsistent output before release.</li>
       </ul>
     </div>
   </div>
@@ -223,35 +262,32 @@ footer .r{margin-left:auto}
       <h3>Co-founder &amp; Systems Lead</h3>
       <div class="org">Scale With System — KMH Web And Tech Solutions</div>
       <ul>
-        <li>Co-run a consultancy helping agencies and digital businesses scale through automation, CRM strategy and AI-enhanced funnel infrastructure.</li>
-        <li>Supported multiple 6–7 figure client launches with system-driven growth models.</li>
-        <li>Built and operate a commercial white-labelled CRM and marketing platform for the Philippine market across two pricing tiers, including local payment integration.</li>
-        <li>Delivered systems for clients across real estate, insurance and debt relief, auto dealerships, coaching, education, hospitality and government.</li>
+        <li>Advise agencies on CRM strategy and marketing automation. Supported six- and seven-figure client launches.</li>
+        <li>Built a CRM for Philippine businesses and now manage its two paid plans and local payment integrations.</li>
+        <li>Built systems for real estate, insurance, debt relief, auto sales, education, coaching, hospitality and government.</li>
       </ul>
     </div>
   </div>
 
   <div class="role-row">
-    <div class="when">Sep 2024 —<br>Sep 2025</div>
-    <div>
-      <h3>Automation &amp; AI Technical Specialist</h3>
-      <div class="org">Freelance / Self-employed</div>
-      <ul>
-        <li>Built lead-nurturing and sales follow-up automation using GoHighLevel and LLM tooling.</li>
-        <li>Developed end-to-end training and recruitment systems; managed membership and onboarding workflows.</li>
-        <li>Implemented marketing automation to streamline internal operations and client communication.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="role-row">
-    <div class="when">Sep 2025 —<br>Feb 2026</div>
+    <div class="when">Sep 2025 — Feb 2026</div>
     <div>
       <h3>Healthcare Advocate, Tier 2</h3>
       <div class="org">Conduent</div>
       <ul>
-        <li>Tier 2 support for complex healthcare benefits, billing and prescription drug inquiries.</li>
-        <li>Advanced guidance on formularies, medication tiers and coverage stages under regulatory compliance requirements.</li>
+        <li>Resolved escalated benefits, billing and prescription inquiries. Explained formularies, coverage stages and drug tiers under healthcare compliance rules.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role-row">
+    <div class="when">Sep 2024 — Sep 2025</div>
+    <div>
+      <h3>Automation &amp; AI Technical Specialist</h3>
+      <div class="org">Freelance / Self-employed</div>
+      <ul>
+        <li>Automated lead nurturing and sales follow-up with GoHighLevel and language models.</li>
+        <li>Built recruitment and training systems, managed onboarding and memberships, and automated client communications.</li>
       </ul>
     </div>
   </div>
@@ -262,7 +298,7 @@ footer .r{margin-left:auto}
       <h3>Online Business Manager</h3>
       <div class="org">Freelance / Self-employed</div>
       <ul>
-        <li>CRM administration, funnel and website builds, and email marketing for coaching, consulting and debt-relief clients.</li>
+        <li>Managed CRMs, websites, funnels and email campaigns for coaches, consultants and debt relief clients.</li>
       </ul>
     </div>
   </div>
@@ -273,8 +309,7 @@ footer .r{margin-left:auto}
       <h3>Consultant · Customer Coach</h3>
       <div class="org">Cloudbeds — remote</div>
       <ul>
-        <li>Onboarded and supported hotel properties through SaaS implementation.</li>
-        <li>Troubleshot escalated issues and authored tutorials for the product knowledge base.</li>
+        <li>Guided hotel teams through software setup, resolved escalations and wrote knowledge base tutorials.</li>
       </ul>
     </div>
   </div>
@@ -285,8 +320,7 @@ footer .r{margin-left:auto}
       <h3>Inside Sales Solutions Specialist</h3>
       <div class="org">Open iT, Inc.</div>
       <ul>
-        <li>Sold software solutions into an assigned territory; ran high-level demos for line-of-business and IT decision makers.</li>
-        <li>Generated pipeline through outbound campaigns; maintained forecasting against quarterly targets.</li>
+        <li>Prospected for new accounts, led software demos for IT and business teams and forecast quarterly sales.</li>
       </ul>
     </div>
   </div>
@@ -296,50 +330,48 @@ footer .r{margin-left:auto}
     <div>
       <h3>Technical Support &amp; Customer Service</h3>
       <div class="org">TELUS International · Teleperformance · NCCC Mall · Radyo Natin</div>
-      <p>Technical support across desktop and mobile platforms, B2C service on the Comcast account, and earlier retail and broadcast roles. Full detail on request.</p>
+      <p>Provided desktop, mobile and Comcast customer support. Earlier roles included retail and radio.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section class="projects">
+  <div class="print-only"><strong>Diego “Degz” Arbiz Jr.</strong><a href="https://degz12348-tech.github.io/">degz12348-tech.github.io</a></div>
   <h2>Selected projects</h2>
 
   <div class="role-row">
-    <div class="when">Apr — Aug<br>2026</div>
+    <div class="when">Apr — Aug 2026</div>
     <div>
       <h3>Real-time AI sales-coaching platform (client project, NDA)</h3>
       <div class="org">TypeScript · Claude API · Fastify · Next.js · BullMQ</div>
       <ul>
-        <li>Real-time sales coaching over live calls; monorepo with a Fastify API, Next.js client using live tab capture, and a BullMQ worker running Claude pipelines against call audio, backed by Postgres, Redis and R2.</li>
-        <li>Built by a team of six; I own the AI layer — coaching pipelines and prompt architecture in <code>packages/ai</code>.</li>
-        <li>Wrote the cue-evaluation harness gating coaching output against a scripted quality bar rather than manual review.</li>
-        <li>80 of 285 commits — the largest single contribution.</li>
+        <li>Owned the AI layer on a six-person team. Designed prompts and Claude workflows that generated live coaching cues from call audio.</li>
+        <li>Tested coaching cues against scripted calls. Wrote 80 of 285 commits, the largest individual share.</li>
+        <li>The system used browser tab capture, a Fastify API and a BullMQ worker with Postgres, Redis and R2.</li>
       </ul>
     </div>
   </div>
 
   <div class="role-row">
-    <div class="when">Jan — Aug<br>2026</div>
+    <div class="when">Jan — Aug 2026</div>
     <div>
       <h3>Internal HR &amp; training platform — client project</h3>
       <div class="org">Next.js · TypeScript · Prisma · Tailwind</div>
       <ul>
-        <li>Staff-facing internal tool: candidate assessment, onboarding, training programs and learning paths, admin dashboards, role-based admin access, invitations, audit logs and AI-assisted evaluation.</li>
-        <li>Lead contributor — training-program features, access and progress rules, QA hardening, automated AI-provider checks, and approval briefs for management.</li>
-        <li>97 of 158 commits — the largest single contribution. Client name withheld under NDA.</li>
+        <li>Built training modules, learning paths and access rules for a system that tracks candidates, onboarding and staff progress.</li>
+        <li>Automated AI provider checks and created approval briefs for managers. Contributed 97 of 158 commits, the largest individual share.</li>
       </ul>
     </div>
   </div>
 
   <div class="role-row">
-    <div class="when">Jun<br>2026</div>
+    <div class="when">Jun 2026</div>
     <div>
       <h3>WhatsApp + Slack messaging hub — client project</h3>
       <div class="org">TypeScript · Slack API · WebSockets · Playwright · Railway</div>
       <ul>
-        <li>Command center pulling WhatsApp and Slack conversations into one dashboard with a REST and WebSocket API.</li>
-        <li>Built the Slack integration — multi-workspace token auth, Events API webhook, channel and DM discovery, history sync — plus WhatsApp capture fixes and a Playwright UI test suite.</li>
-        <li>67 of 88 commits — the largest single contribution. Client name withheld under NDA.</li>
+        <li>Connected WhatsApp and Slack in a shared dashboard using REST and WebSockets. Built Slack authentication, event handling, channel discovery and history sync across workspaces.</li>
+        <li>Fixed WhatsApp capture and added Playwright tests. I contributed 67 of 88 commits, the most on the team.</li>
       </ul>
     </div>
   </div>
@@ -350,8 +382,7 @@ footer .r{margin-left:auto}
       <h3>Scale With System CRM</h3>
       <div class="org">GoHighLevel · SaaS operations · payments</div>
       <ul>
-        <li>White-labelled sales and marketing platform for the Philippine market: CRM and pipeline, scheduling, funnel builder, course portal, unified inbox and local payment integration.</li>
-        <li>Two commercial tiers with live paying customers.</li>
+        <li>Run a white-label CRM with a sales pipeline, scheduling, funnels, courses, a shared inbox and local payments. Both plans have paying customers in the Philippines.</li>
       </ul>
     </div>
   </div>
@@ -362,7 +393,7 @@ footer .r{margin-left:auto}
       <h3>Practical AI App Development — training &amp; webinars</h3>
       <div class="org">Teaching · developer education</div>
       <ul>
-        <li>Hands-on AI training, workshops, and webinars helping complete beginners build and deploy applications using AI coding agents.</li>
+        <li>Teach beginners to build and deploy applications with AI coding agents through workshops and webinars.</li>
       </ul>
     </div>
   </div>
@@ -380,7 +411,8 @@ footer .r{margin-left:auto}
   </div>
 </section>
 
-<section>
+<div class="credentials">
+<section class="education">
   <h2>Education</h2>
   <div class="role-row">
     <div class="when">2016 — 2017</div>
@@ -408,6 +440,7 @@ footer .r{margin-left:auto}
   </div>
 </section>
 
+</div>
 </main>
 
 <footer class="sheet">
