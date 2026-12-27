@@ -595,10 +595,10 @@ p{margin:0 0 16px}
   border:1px solid var(--line-soft);background:rgba(0,0,0,.4);
   padding:4px 9px;border-radius:4px;
 }
-.learn-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
-.learn-pages a{text-decoration:none}
-.learn-pages figure.shot figcaption{display:flex;justify-content:space-between;gap:8px;color:var(--accent);font-size:12px}
-@media(max-width:700px){.learn-pages{grid-template-columns:1fr}}
+.project-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.project-pages a{text-decoration:none}
+.project-pages figure.shot figcaption{display:flex;justify-content:space-between;gap:8px;color:var(--accent);font-size:12px}
+@media(max-width:700px){.project-pages{grid-template-columns:1fr}}
 .shot-rail{margin-top:20px}
 .shot-rail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
 .shot-rail-head .label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-dim)}
@@ -1054,7 +1054,7 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
         the eight-step Free Academy roadmap. We built progress tracking,
         certificates and Xendit checkout for paid programs.
       </p>
-      <div class="learn-pages">
+      <div class="project-pages">
         <a href="https://learn.vibecodingph.com/" target="_blank" rel="noopener">
           <figure class="shot">
             <img src="assets/vibecodingph-home.webp" alt="VibeCodingPH Learn homepage with links to courses, learning paths, projects and resources." width="1440" height="900" loading="lazy">
@@ -1106,34 +1106,56 @@ html.desk-capable .navlinks a[data-desk]{display:inline}
 
     <div class="proj" id="vibey">
       <div class="proj-head">
-        <div class="proj-title"><span class="proj-name">Vibey · VibeCodingPH Learn</span><h3>Co-built a conversational AI learning and discovery assistant</h3></div>
-        <span class="when">2026 · live</span>
+        <div class="proj-title"><span class="proj-name">Vibey</span><h3>A website chatbot for Filipino businesses and learners</h3></div>
+        <span class="when">2026 &middot; live</span>
       </div>
       <p>
-        Vibey is the friendly robot chatbot inside VibeCodingPH Learn, helping visitors
-        find free lessons, explore courses, and choose their next project. Its public
-        quick guide provides immediate recommendations, while the Gemini-powered
-        conversational mode is designed for authenticated learners when enabled.
-        The implementation supports English and Taglish, bounded conversation history,
-        catalog-grounded platform answers, and server-side request and usage limits.
+        I co-built Vibey for VibeCodingPH Learn, then adapted it for business websites.
+        Owners can write their own FAQ replies, test them in English or Taglish and
+        copy a snippet to add Vibey to their site. Customers can reach the team through
+        a contact link when a saved answer doesn&rsquo;t cover their question.
+      </p>
+      <div class="project-pages">
+        <a href="/vibey/" target="_blank" rel="noopener">
+          <figure class="shot">
+            <img src="assets/vibey-website.webp" alt="Meet Vibey homepage with the waving robot answering a question about business hours in Taglish." width="1440" height="900" loading="lazy">
+            <figcaption>Open the Vibey website <span aria-hidden="true">&nearr;</span></figcaption>
+          </figure>
+        </a>
+        <a href="/vibey/#demo" target="_blank" rel="noopener">
+          <figure class="shot">
+            <img src="assets/vibey-demo.webp" alt="Vibey answering a sample caf&eacute; customer who asks, &ldquo;Open pa po kayo?&rdquo;" width="1440" height="900" loading="lazy">
+            <figcaption>Try the live business demo <span aria-hidden="true">&nearr;</span></figcaption>
+          </figure>
+        </a>
+      </div>
+      <p>
+        On VibeCodingPH Learn, Vibey helps visitors find lessons and projects through
+        a quick guide. Signed-in learners can also chat with Gemini when enabled.
+        The Learn version uses the course catalog, limits conversation history and
+        enforces usage limits on the server.
       </p>
       <div class="case-facts" aria-label="Vibey chatbot summary">
-        <div class="case-fact"><span class="k">Role</span><span class="v">Chatbot co-development</span></div>
-        <div class="case-fact"><span class="k">Scope</span><span class="v">Conversational AI, course discovery and recommendations</span></div>
-        <div class="case-fact"><span class="k">Infrastructure</span><span class="v">Gemini API · Cloudflare Workers</span></div>
+        <div class="case-fact"><span class="k">Role</span><span class="v">Chatbot co-development and widget design</span></div>
+        <div class="case-fact"><span class="k">Scope</span><span class="v">Business FAQs and course recommendations</span></div>
+        <div class="case-fact"><span class="k">Learn infrastructure</span><span class="v">Gemini API · Cloudflare Workers</span></div>
       </div>
       <a class="proj-live" href="/vibey/" target="_blank" rel="noopener">Get Vibey for your website ↗</a><br>
       <a class="proj-live" href="https://learn.vibecodingph.com/courses/?guide=1" target="_blank" rel="noopener">Try Vibey on Learn ↗</a>
       <div class="tags"><span class="tag">Gemini API</span><span class="tag">JavaScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Prompt architecture</span><span class="tag">AI guardrails</span><span class="tag">Conversational UI</span></div>
       <div class="shot-rail">
         <div class="shot-rail-head">
-          <span class="label">Chatbot views · scroll to explore</span>
+          <span class="label">Widget setup and Learn chat · scroll to explore</span>
           <div class="rail-controls" aria-label="Vibey chatbot screenshot controls">
             <button class="rail-btn" type="button" data-rail-dir="-1" aria-label="Previous screenshot">←</button>
             <button class="rail-btn" type="button" data-rail-dir="1" aria-label="Next screenshot">→</button>
           </div>
         </div>
         <div class="shots" tabindex="0" aria-label="Vibey chatbot screenshots">
+          <figure class="shot">
+            <img src="assets/vibey-setup.webp" alt="Vibey setup form with a business name, hours, keywords and a live preview of the saved answer." width="1440" height="900" loading="lazy">
+            <figcaption>Website setup with a live FAQ preview</figcaption>
+          </figure>
           <figure class="shot">
             <img src="assets/vibey-guide.webp" alt="Vibey chatbot welcoming learners and presenting four learning goals on VibeCodingPH Learn." width="1440" height="900" loading="lazy">
             <figcaption>Vibey's interactive learning guide</figcaption>
